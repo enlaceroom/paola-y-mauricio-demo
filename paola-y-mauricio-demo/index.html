@@ -830,7 +830,8 @@ section.vino .rol-svg,section.vino .rol-svg path{color:var(--rosa)!important}
 .vest-flecha{position:absolute;top:calc(clamp(280px,78vw,380px) / 2 - 22px);height:44px;min-width:44px;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:22px;border:1px solid rgba(104,112,82,.35);background:rgba(251,249,244,.92);color:var(--vino);cursor:pointer;font-family:'PinyonER',cursive;font-size:1.25rem;box-shadow:0 6px 14px -8px rgba(40,44,30,.4)}
 .vest-flecha svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .vest-flecha.next{right:0;animation:llama 2.4s ease-in-out infinite}
-.vest-flecha.prev{left:0;padding:0;justify-content:center}
+.vest-flecha.prev{left:0}
+.vest-flecha{padding:0!important;justify-content:center;width:44px}
 .vest-flecha[hidden]{display:none}
 @keyframes llama{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 .vest-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
@@ -995,7 +996,7 @@ section.vino .rol-svg,section.vino .rol-svg path{color:var(--rosa)!important}
         </figure>
       </div>
       <button type="button" class="vest-flecha prev" aria-label="Anterior" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" class="vest-flecha next" aria-label="Ver Ellos"><span>Ellos</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="vest-flecha next" aria-label="Ver Ellos"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="vest-dots"><i class="on"></i><i></i></div>
     </div>
     <p class="adultos rv">Evento solo para adultos</p>
