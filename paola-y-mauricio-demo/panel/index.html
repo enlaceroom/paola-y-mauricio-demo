@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de confirmaciones · Paola & Mauricio (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Tinos:ital@0;1&display=swap">
+<style>
+:root{--vino:#5A1924;--vino-2:#7C3341;--tinta:#3B302A;--suave:#7A6E66;--linea:#E8E2DC;--fondo:#FFFFFF;--gris:#F7F5F3;--ok:#3E6B48;--no:#9A3B3B;--serif:'Times New Roman',Tinos,Times,serif;--sans:'Montserrat','Helvetica Neue',Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+/* Login */
+.login{min-height:100svh;display:grid;place-items:center;padding:24px 16px}
+.card{width:min(100%,400px);border:1px solid var(--linea);padding:40px 28px 32px;text-align:center;background:#fff;box-shadow:0 18px 40px -28px rgba(59,48,42,.35);position:relative}
+.card::before{content:"";position:absolute;inset:7px;border:1px solid var(--linea);pointer-events:none}
+.mono{width:46px;height:46px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:var(--vino);color:#F3E3CC;font-family:var(--serif);font-size:1rem;letter-spacing:.06em}
+.k{font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--suave);margin:0 0 8px}
+h1{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--vino);font-size:1.9rem;margin:0 0 6px}
+.sub{font-family:var(--serif);font-style:italic;color:var(--suave);margin:0 0 26px;font-size:1rem}
+label{display:block;text-align:left;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--suave);margin:0 0 6px}
+input[type=password],input[type=email],input[type=search]{width:100%;border:0;border-bottom:1px solid #CFC6BE;padding:10px 2px;font-size:1rem;background:transparent;color:var(--tinta);outline:none;border-radius:0}
+input:focus{border-bottom-color:var(--vino)}
+.campo{margin-bottom:18px;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--vino);background:var(--vino);color:#fff;padding:13px 22px;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:opacity .2s}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.line{background:transparent;color:var(--vino)}
+.btn.full{width:100%}
+.link{background:none;border:0;color:var(--suave);font-size:.72rem;text-decoration:underline;cursor:pointer;margin-top:16px;padding:4px;position:relative;z-index:1}
+.err{color:var(--no);font-size:.8rem;min-height:1.2em;margin:4px 0 14px}
+
+/* Panel */
+header.top{border-bottom:1px solid var(--linea);background:#fff;position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.marca{display:flex;align-items:center;gap:12px;min-width:0}
+.marca .mono{margin:0;width:38px;height:38px;font-size:.85rem;flex:none}
+.marca b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;color:var(--vino);font-size:1.25rem;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.marca small{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--suave)}
+.salir{background:none;border:0;color:var(--suave);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;padding:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 22px}
+.stat{border:1px solid var(--linea);padding:16px 14px;background:#fff}
+.stat .n{font-family:var(--serif);font-size:2.1rem;line-height:1;color:var(--vino)}
+.stat .t{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--suave);margin-top:8px}
+.stat.dest{background:var(--vino);border-color:var(--vino)}
+.stat.dest .n{color:#fff}.stat.dest .t{color:#F3E3CC}
+.barra{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;justify-content:space-between;margin-bottom:14px}
+.filtros{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--linea);background:#fff;color:var(--tinta);padding:8px 14px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.chip.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.buscar{flex:1 1 220px;max-width:320px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--suave);font-weight:500;padding:10px 12px;border-bottom:1px solid var(--linea);white-space:nowrap}
+td{padding:14px 12px;border-bottom:1px solid var(--linea);vertical-align:middle}
+td.nom{font-family:var(--serif);font-style:italic;font-size:1.05rem}
+td.num{text-align:center}
+.tag{display:inline-block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border:1px solid}
+.tag.si{color:var(--ok);border-color:rgba(62,107,72,.35);background:rgba(62,107,72,.06)}
+.tag.no{color:var(--no);border-color:rgba(154,59,59,.3);background:rgba(154,59,59,.05)}
+.fecha{color:var(--suave);font-size:.8rem;white-space:nowrap}
+.borrar{background:none;border:0;color:#B9AFA7;cursor:pointer;font-size:1rem;padding:4px 6px}
+.borrar:hover{color:var(--no)}
+.vacio{text-align:center;padding:60px 16px;color:var(--suave);font-family:var(--serif);font-style:italic;font-size:1.1rem}
+.pie{text-align:center;color:#B9AFA7;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;padding:34px 0 40px}
+.vivo{display:inline-flex;align-items:center;gap:6px;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ok)}
+.vivo::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);animation:lat 2s ease-in-out infinite}
+@keyframes lat{50%{opacity:.3}}
+[hidden]{display:none!important}
+
+.tabs{display:flex;gap:4px;margin:22px 0 0;border-bottom:1px solid var(--linea)}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:12px 16px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--suave);cursor:pointer;margin-bottom:-1px}
+.tab.on{color:var(--vino);border-bottom-color:var(--vino)}
+.enlace{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid var(--linea);background:var(--gris);padding:14px 16px;margin:22px 0 0}
+.k2{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--suave);margin:0 0 4px}
+.url{font-family:var(--serif);font-style:italic;color:var(--vino);font-size:1.05rem;margin:0;word-break:break-all}
+.chip2{border:1px solid var(--linea);background:#fff;color:var(--tinta);padding:8px 14px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.chip2.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.acciones{display:flex;gap:8px;flex-wrap:wrap}
+.pegar{border:1px solid var(--linea);padding:18px 16px;margin:0 0 20px;background:#fff}
+.ayuda{font-size:.82rem;color:var(--suave);margin:0 0 10px;line-height:1.5}
+textarea{width:100%;border:1px solid #CFC6BE;padding:10px;font:inherit;font-size:.88rem;resize:vertical;border-radius:0;color:var(--tinta)}
+textarea:focus{outline:none;border-color:var(--vino)}
+#previa{margin:12px 0;font-size:.85rem}
+#previa .ok{color:var(--ok)}#previa .mal{color:var(--no)}
+#previa ul{margin:6px 0 0;padding-left:18px;color:var(--no)}
+.pegar .acciones{justify-content:flex-end}
+.tag.pend{color:#8a6d2b;border-color:rgba(138,109,43,.35);background:rgba(138,109,43,.06)}
+.tel{color:var(--suave);font-size:.82rem;white-space:nowrap}
+.wa{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;color:#2f7d4f;border:1px solid rgba(47,125,79,.35);text-decoration:none;font-size:.8rem;margin-right:4px}
+.aviso{font-size:.82rem;color:var(--ok);min-height:1em;margin:0 0 8px}
+@media (max-width:720px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{border:1px solid var(--linea);padding:12px 14px;margin-bottom:10px;position:relative}
+  td{border:0;padding:3px 0}
+  td.nom{font-size:1.15rem;padding-right:28px}
+  td.num{text-align:left}
+  td.num::before{content:attr(data-k) ": ";color:var(--suave);font-size:.72rem}
+  td.acc{position:absolute;top:8px;right:6px;width:auto;display:flex}
+  .enlace .btn{width:100%}
+  .barra{flex-direction:column;align-items:stretch}
+  .buscar{max-width:none;flex:none}
+  .acciones{display:flex;gap:8px}.acciones .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.vivo::before{animation:none}}
+.demo-nota{margin:14px 0 0;font-size:.72rem;letter-spacing:.04em;color:#7a6a5e}
+.demo-nota b{font-weight:600;color:#5A1924}
+.top-acc{display:flex;gap:8px;align-items:center}
+.borrar{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- Acceso -->
+<section class="login" id="vLogin">
+  <form class="card" id="fLogin" novalidate>
+    <div class="mono">P&amp;M</div>
+    <p class="k">Panel privado</p>
+    <h1>Paola &amp; Mauricio</h1>
+    <p class="sub">Lista de confirmaciones</p>
+    <p class="demo-nota">Panel demo · contraseña: <b>demo2027</b></p>
+    <div class="campo" id="cCorreo" hidden>
+      <label for="correo">Correo</label>
+      <input type="email" id="correo" autocomplete="username">
+    </div>
+    <div class="campo">
+      <label for="clave">Contraseña</label>
+      <input type="password" id="clave" autocomplete="current-password" required>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn full" id="entrar" type="submit">Entrar</button>
+    
+  </form>
+</section>
+
+<!-- Panel -->
+<div id="vPanel" hidden>
+  <header class="top">
+    <div class="wrap">
+      <div class="marca"><div class="mono">P&amp;M</div><div><b>Paola &amp; Mauricio</b><small>Panel de invitados · 17 mayo 2027 · Demo</small></div></div>
+      <div class="top-acc"><button class="salir" id="reiniciar" type="button" title="Regresa la demo a sus datos iniciales">Reiniciar demo</button><button class="salir" id="salir" type="button">Salir</button></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-v="inv" type="button" role="tab">Invitados</button>
+      <button class="tab" data-v="resp" type="button" role="tab">Respuestas</button>
+    </nav>
+
+    <section id="vInv">
+      <div class="enlace">
+        <div><p class="k2">Enlace para tus invitados</p><p class="url" id="urlUnico"></p></div>
+        <button class="btn" id="copiarUrl" type="button">Copiar enlace</button>
+      </div>
+      <div class="stats">
+        <div class="stat dest"><div class="n" id="iPer">0</div><div class="t">Personas confirmadas</div></div>
+        <div class="stat"><div class="n" id="iPend">0</div><div class="t">Pendientes</div></div>
+        <div class="stat"><div class="n" id="iInv">0</div><div class="t">Invitados</div></div>
+        <div class="stat"><div class="n" id="iLug">0</div><div class="t">Lugares asignados</div></div>
+      </div>
+      <div class="pegar" id="pegarBox" hidden>
+        <p class="k2">Pega tu lista</p>
+        <p class="ayuda">Copia desde Excel o Google Sheets las columnas <b>Nombre · Teléfono · Pases</b> (sin los títulos o con ellos, da igual) y pégalas aquí.</p>
+        <textarea id="pegado" rows="7" placeholder="Alberto Hernández López&#9;4491234567&#9;2&#10;Familia Ruiz&#9;4497654321&#9;4"></textarea>
+        <div id="previa"></div>
+        <div class="acciones"><button class="btn line" id="cancelarPegar" type="button">Cancelar</button><button class="btn" id="guardarLista" type="button" disabled>Guardar invitados</button></div>
+      </div>
+      <div class="barra">
+        <div class="filtros" role="group" aria-label="Filtrar invitados">
+          <button class="chip2 on" data-f="todos" type="button">Todos</button>
+          <button class="chip2" data-f="pendiente" type="button">Pendientes</button>
+          <button class="chip2" data-f="asiste" type="button">Asistirán</button>
+          <button class="chip2" data-f="no" type="button">No asistirán</button>
+        </div>
+        <div class="buscar"><input type="search" id="q2" placeholder="Buscar invitado…" aria-label="Buscar invitado"></div>
+        <div class="acciones">
+          <button class="btn" id="abrirPegar" type="button">+ Agregar lista</button>
+          <button class="btn line" id="copiarLista" type="button">Copiar lista</button>
+          <button class="btn line" id="xls2" type="button">Excel</button>
+        </div>
+      </div>
+      <p class="aviso" id="aviso" role="status"></p>
+      <table>
+        <thead><tr><th>Invitado</th><th>Teléfono</th><th style="text-align:center">Pases</th><th>Estado</th><th style="text-align:center">Personas</th><th>Respondió</th><th></th></tr></thead>
+        <tbody id="filas2"></tbody>
+      </table>
+      <div class="vacio" id="vacio2">Aún no hay invitados. Da clic en <b>+ Agregar lista</b> y pega tu lista.</div>
+    </section>
+
+    <section id="vResp" hidden>
+    <div class="stats">
+      <div class="stat dest"><div class="n" id="sPer">0</div><div class="t">Personas confirmadas</div></div>
+      <div class="stat"><div class="n" id="sSi">0</div><div class="t">Asistirán</div></div>
+      <div class="stat"><div class="n" id="sNo">0</div><div class="t">No asistirán</div></div>
+      <div class="stat"><div class="n" id="sTot">0</div><div class="t">Respuestas</div></div>
+    </div>
+    <div class="barra">
+      <div>
+        <div class="filtros" role="group" aria-label="Filtrar">
+          <button class="chip on" data-f="todos" type="button">Todos</button>
+          <button class="chip" data-f="si" type="button">Asistirán</button>
+          <button class="chip" data-f="no" type="button">No asistirán</button>
+        </div>
+      </div>
+      <div class="buscar"><input type="search" id="q" placeholder="Buscar invitado…" aria-label="Buscar invitado"></div>
+      <div class="acciones"><button class="btn line" id="copiarResp" type="button">Copiar lista</button><button class="btn line" id="xls" type="button">Excel</button></div>
+    </div>
+    <p style="margin:0 0 10px"><span class="vivo">En vivo</span></p>
+    <table>
+      <thead><tr><th>Invitado</th><th>Respuesta</th><th style="text-align:center">Personas</th><th style="text-align:center">Pase</th><th>Fecha</th><th></th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table>
+    <div class="vacio" id="vacio" hidden>Aún no hay confirmaciones.</div>
+    </section>
+    <p class="pie">Enlace Room · Invitaciones digitales</p>
+  </main>
+</div>
+
+<script type="module">
+const EVENTO = "paola-y-mauricio-demo";
+
+/* ---- DEMO Enlace Room ----
+   Esta invitación es una demostración: las confirmaciones se guardan solo en este
+   navegador (localStorage) y se ven en /panel. No usa base de datos ni WhatsApp. */
+const DEMO_KEY = "er-demo-paola-mauricio-v1";
+const DEMO_SEED = [["Familia Herrera Campos", "4490000001", 4, "pendiente", 0, null], ["Andrea Salinas", "4490000002", 2, "pendiente", 0, null], ["Familia Ortega Ruiz", "4490000003", 3, "asiste", 3, 30], ["Familia Martínez López", "4490000104", 4, "no", 0, 195], ["Carlos y Mónica Fuentes", "4490000105", 2, "asiste", 2, 293], ["Lucía Paredes", "4490000106", 1, "asiste", 1, 353], ["Familia Gómez Ibarra", "4490000107", 4, "asiste", 4, 243], ["Roberto y Ana Villalobos", "4490000108", 2, "no", 0, 237], ["Familia Chávez Pérez", "4490000109", 4, "asiste", 4, 97], ["Sebastián Aguilar", "4490000110", 1, "pendiente", 0, null], ["Familia Rosales Díaz", "4490000111", 4, "asiste", 4, 273], ["Valentina Ramos", "4490000112", 1, "asiste", 1, 234], ["Familia Escobedo Luna", "4490000113", 4, "asiste", 4, 65], ["Héctor y Paty Domínguez", "4490000114", 2, "asiste", 1, 180], ["Ximena Reyes", "4490000115", 1, "asiste", 1, 25], ["Familia Treviño Soto", "4490000116", 4, "pendiente", 0, null], ["Alejandro Núñez", "4490000117", 1, "asiste", 1, 165], ["Familia Bravo Cortés", "4490000118", 5, "asiste", 5, 259], ["Renata Olvera", "4490000119", 1, "no", 0, 238], ["Familia Medina Rubio", "4490000120", 5, "asiste", 4, 143], ["Jorge y Claudia Salas", "4490000121", 2, "asiste", 2, 36], ["Natalia Cervantes", "4490000122", 1, "pendiente", 0, null], ["Familia Pineda Vargas", "4490000123", 5, "asiste", 5, 353], ["Miguel Ángel Toledo", "4490000124", 1, "pendiente", 0, null], ["Familia Arriaga Mora", "4490000125", 5, "asiste", 5, 347], ["Paulina Esquivel", "4490000126", 1, "asiste", 1, 186], ["Familia Lozano Garza", "4490000127", 4, "asiste", 3, 35], ["Tomás y Elena Rivas", "4490000128", 2, "asiste", 2, 383], ["Isabel Guzmán", "4490000129", 1, "asiste", 1, 259], ["Familia Delgado Rey", "4490000130", 4, "asiste", 4, 286], ["Emiliano Castañeda", "4490000131", 1, "asiste", 1, 225], ["Familia Juárez Peña", "4490000132", 4, "pendiente", 0, null], ["Mariana y Luis Robles", "4490000133", 2, "asiste", 2, 188], ["Daniela Zamora", "4490000134", 1, "pendiente", 0, null], ["Familia Quiroz Leal", "4490000135", 3, "asiste", 3, 47], ["Fernando Ávila", "4490000136", 1, "asiste", 1, 124], ["Familia Navarro Tapia", "4490000137", 5, "asiste", 5, 98], ["Camila Benítez", "4490000138", 1, "asiste", 1, 219], ["Familia Montes Salgado", "4490000139", 5, "asiste", 5, 168], ["Ricardo y Sofía Prieto", "4490000140", 2, "pendiente", 0, null]];
+function demoNuevo(){
+  const ahora = Date.now();
+  const invitados = DEMO_SEED.map(([nombre,tel,pases,estado,personas,horas]) => ({
+    id: tel, nombre, tel, pases, estado, personas,
+    respondido: horas ? new Date(ahora - horas*3600e3).toISOString() : null }));
+  const confirmaciones = invitados.filter(v => v.estado !== "pendiente").map(v => ({
+    id: "c"+v.id, invitado: v.nombre, personas: v.personas, pase: v.pases, fecha: v.respondido,
+    respuesta: v.estado === "asiste" ? "Con gusto asistiré" : "Lamentablemente no podré asistir" }))
+    .sort((a,b) => b.fecha.localeCompare(a.fecha));
+  return { invitados, confirmaciones };
+}
+function demoDB(){
+  try{ const d = JSON.parse(localStorage.getItem(DEMO_KEY)); if (d && d.invitados) return d; }catch(e){}
+  const d = demoNuevo(); demoSave(d); return d;
+}
+function demoSave(d){ try{ localStorage.setItem(DEMO_KEY, JSON.stringify(d)); }catch(e){} }
+function demoReset(){ const d = demoNuevo(); demoSave(d); return d; }
+
+const $ = id => document.getElementById(id);
+let filas = [], filtro = "todos", soyAdmin = false;
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const asiste = r => !/no podr/i.test(r.respuesta || "");
+const fmt = d => d ? d.toLocaleString("es-MX",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}) : "—";
+
+function pintar(){
+  const q = $("q").value.trim().toLowerCase();
+  const si = filas.filter(asiste), no = filas.filter(r => !asiste(r));
+  $("sPer").textContent = si.reduce((a,r) => a + (r.personas||0), 0);
+  $("sSi").textContent = si.length; $("sNo").textContent = no.length; $("sTot").textContent = filas.length;
+  const vista = (filtro==="si" ? si : filtro==="no" ? no : filas).filter(r => !q || (r.invitado||"").toLowerCase().includes(q));
+  $("filas").innerHTML = vista.map(r => `<tr>
+    <td class="nom">${esc(r.invitado)}</td>
+    <td>${asiste(r) ? '<span class="tag si">Asistirá</span>' : '<span class="tag no">No asistirá</span>'}</td>
+    <td class="num" data-k="Personas">${r.personas ?? 0}</td>
+    <td class="num" data-k="Pase">${r.pase ? r.pase : "—"}</td>
+    <td class="fecha">${fmt(r.fecha)}</td>
+    <td class="acc">${soyAdmin ? `<button class="borrar" data-id="${esc(r.id)}" title="Borrar" aria-label="Borrar registro de ${esc(r.invitado)}">✕</button>` : ""}</td>
+  </tr>`).join("");
+  $("vacio").hidden = vista.length > 0;
+}
+window.__pintar = (rows, admin) => { filas = rows; soyAdmin = !!admin; $("vLogin").hidden = true; $("vPanel").hidden = false; pintar(); };
+
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x===b)); filtro = b.dataset.f; pintar();
+}));
+$("q").addEventListener("input", pintar);
+$("xls").addEventListener("click", () => {
+  const cab = ["Invitado","Respuesta","Personas","Pase","Fecha"];
+  const lin = filas.map(r => [r.invitado, asiste(r)?"Asistirá":"No asistirá", r.personas??0, r.pase||"", r.fecha?r.fecha.toLocaleString("es-MX"):""]);
+  const tot = [[],["Total personas confirmadas", "", filas.filter(asiste).reduce((a,r)=>a+(r.personas||0),0)]];
+  const csv = [cab, ...lin, ...tot].map(f => f.map(v => `"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿"+csv], {type:"text/csv;charset=utf-8"}));
+  a.download = "confirmaciones-paola-y-mauricio-demo.csv"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+});
+
+/* ---------- Pestañas ---------- */
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x===t));
+  $("vInv").hidden = t.dataset.v!=="inv"; $("vResp").hidden = t.dataset.v!=="resp";
+}));
+
+/* ---------- Invitados ---------- */
+const URL_UNICO = location.origin + location.pathname.replace(/panel\/?(index\.html)?$/, "");
+$("urlUnico").textContent = URL_UNICO.replace(/\/$/,"");
+let invs = [], tels = {}, filtro2 = "todos", pendientes = [];
+async function idInvitado(tel){ const h=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(EVENTO+":"+tel)); return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,40); }
+const estadoTag = e => e==="asiste" ? '<span class="tag si">Asistirá</span>' : e==="no" ? '<span class="tag no">No asistirá</span>' : '<span class="tag pend">Pendiente</span>';
+const fmtTel = t => t ? t.replace(/(\d{3})(\d{3})(\d{4})/,"$1 $2 $3") : "—";
+function msgWA(r){ return `Hola ${r.nombre} 💍 Con mucho cariño te recordamos nuestra boda el 17 de mayo de 2027. Confirma tu asistencia aquí con tu número de WhatsApp: ${URL_UNICO}`; }
+function aviso(t){ $("aviso").textContent=t; clearTimeout(aviso._t); aviso._t=setTimeout(()=>$("aviso").textContent="",3500); }
+function pintarInv(){
+  const q = $("q2").value.trim().toLowerCase();
+  const si = invs.filter(r=>r.estado==="asiste");
+  $("iPer").textContent = si.reduce((a,r)=>a+(r.personas||0),0);
+  $("iPend").textContent = invs.filter(r=>!r.estado||r.estado==="pendiente").length;
+  $("iInv").textContent = invs.length; $("iLug").textContent = invs.reduce((a,r)=>a+(r.pases||0),0);
+  const vista = invs.filter(r => filtro2==="todos" || (filtro2==="pendiente" ? (!r.estado||r.estado==="pendiente") : r.estado===filtro2))
+                    .filter(r => !q || (r.nombre||"").toLowerCase().includes(q) || (tels[r.id]||"").includes(q.replace(/\D/g,"")||"~"));
+  $("filas2").innerHTML = vista.map(r => { const t=tels[r.id]; return `<tr>
+    <td class="nom">${esc(r.nombre)}</td>
+    <td class="tel">${fmtTel(t)}</td>
+    <td class="num" data-k="Pases">${r.pases||0}</td>
+    <td>${estadoTag(r.estado)}</td>
+    <td class="num" data-k="Personas">${r.estado==="asiste" ? r.personas : "—"}</td>
+    <td class="fecha">${fmt(r.respondido)}</td>
+    <td class="acc">${t && (!r.estado||r.estado==="pendiente") ? `<a class="wa" href="#" data-wa="1" title="Enviar recordatorio por WhatsApp" aria-label="WhatsApp a ${esc(r.nombre)}">WA</a>` : ""}<button class="borrar" data-inv="${esc(r.id)}" title="Quitar invitado" aria-label="Quitar a ${esc(r.nombre)}">✕</button></td>
+  </tr>`; }).join("");
+  $("vacio2").hidden = invs.length > 0;
+}
+document.querySelectorAll(".chip2").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".chip2").forEach(x => x.classList.toggle("on", x===b)); filtro2 = b.dataset.f; pintarInv();
+}));
+$("q2").addEventListener("input", pintarInv);
+$("copiarUrl").addEventListener("click", async () => { try{ await navigator.clipboard.writeText(URL_UNICO); $("copiarUrl").textContent="¡Copiado!"; setTimeout(()=>$("copiarUrl").textContent="Copiar enlace",2000);}catch(e){} });
+
+function parsear(txt){
+  const out=[], errores=[], vistos=new Set();
+  txt.split(/\r?\n/).forEach((lin,i) => {
+    if(!lin.trim()) return;
+    const c = lin.includes("\t") ? lin.split("\t") : lin.split(/[;,]/);
+    const nombre = (c[0]||"").trim(), tel = (c[1]||"").replace(/\D/g,"").slice(-10), pases = parseInt((c[2]||"").replace(/\D/g,""),10);
+    if(/^nombre/i.test(nombre) && !/\d{7}/.test(c[1]||"")) return; // títulos
+    if(!nombre){ errores.push(`Fila ${i+1}: falta el nombre`); return; }
+    if(tel.length!==10){ errores.push(`${nombre}: el teléfono debe tener 10 dígitos`); return; }
+    if(!(pases>=1 && pases<=20)){ errores.push(`${nombre}: los pases deben ser un número del 1 al 20`); return; }
+    if(vistos.has(tel)){ errores.push(`${nombre}: el teléfono ${tel} está repetido`); return; }
+    vistos.add(tel); out.push({nombre:nombre.slice(0,119), tel, pases});
+  });
+  return {out, errores};
+}
+$("abrirPegar").addEventListener("click", () => { $("pegarBox").hidden=false; $("pegado").focus(); });
+$("cancelarPegar").addEventListener("click", () => { $("pegarBox").hidden=true; $("pegado").value=""; $("previa").innerHTML=""; $("guardarLista").disabled=true; });
+$("pegado").addEventListener("input", () => {
+  const {out, errores} = parsear($("pegado").value); pendientes = out;
+  const nuevos = out.filter(r => !invs.some(x => tels[x.id]===r.tel)).length;
+  $("previa").innerHTML = (out.length ? `<p class="ok">✓ ${out.length} invitados listos (${nuevos} nuevos, ${out.length-nuevos} se actualizarán) · ${out.reduce((a,r)=>a+r.pases,0)} lugares</p>` : "") +
+    (errores.length ? `<p class="mal">Revisa estas filas (no se guardarán):</p><ul>${errores.slice(0,15).map(e=>`<li>${esc(e)}</li>`).join("")}</ul>` : "");
+  $("guardarLista").disabled = !out.length;
+});
+$("guardarLista").addEventListener("click", () => {
+  if(!pendientes.length) return;
+  const d = demoDB();
+  for (const r of pendientes){
+    const v = d.invitados.find(x => x.tel === r.tel);
+    if (v){ v.nombre = r.nombre; v.pases = r.pases; }
+    else d.invitados.push({id:r.tel, tel:r.tel, nombre:r.nombre, pases:r.pases, estado:"pendiente", personas:0, respondido:null});
+  }
+  demoSave(d); cargarDemo();
+  aviso(`✓ ${pendientes.length} invitados guardados`);
+  $("cancelarPegar").click();
+});
+$("filas2").addEventListener("click", e => {
+  const w = e.target.closest("[data-wa]"); if(!w) return; e.preventDefault();
+  aviso("En una boda real, este botón abre WhatsApp con un recordatorio para este invitado.");
+});
+const estadoTxt = e => e==="asiste" ? "Asistirá" : e==="no" ? "No asistirá" : "Pendiente";
+const filasInv = () => invs.map(r => [r.nombre, tels[r.id]||"", r.pases||0, estadoTxt(r.estado), r.estado==="asiste"?r.personas:"", r.respondido?r.respondido.toLocaleString("es-MX"):""]);
+const CAB_INV = ["Invitado","Teléfono","Pases","Estado","Personas","Respondió"];
+async function copiarTSV(filasTxt, btn){
+  const tsv = filasTxt.map(f => f.map(v => String(v??"").replace(/[\t\n]/g," ")).join("\t")).join("\n");
+  try{ await navigator.clipboard.writeText(tsv); const t=btn.textContent; btn.textContent="¡Copiada!"; setTimeout(()=>btn.textContent=t,2000); }catch(e){ alert("No se pudo copiar."); }
+}
+function bajarCSV(filasTxt, nombre){
+  const csv = filasTxt.map(f => f.map(v => `"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
+  a.download=nombre; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+$("copiarLista").addEventListener("click", e => copiarTSV([CAB_INV, ...filasInv()], e.currentTarget));
+$("xls2").addEventListener("click", () => bajarCSV([CAB_INV, ...filasInv()], "invitados-paola-y-mauricio-demo.csv"));
+$("copiarResp").addEventListener("click", e => copiarTSV([["Invitado","Respuesta","Personas","Pase","Fecha"], ...filas.map(r => [r.invitado, asiste(r)?"Asistirá":"No asistirá", r.personas??0, r.pase||"", r.fecha?r.fecha.toLocaleString("es-MX"):""])], e.currentTarget));
+window.__pintarInv = (rows, t) => { invs = rows; tels = t||{}; $("vLogin").hidden = true; $("vPanel").hidden = false; pintarInv(); };
+
+function cargarDemo(){
+  const d = demoDB();
+  filas = d.confirmaciones.map(c => ({...c, fecha: c.fecha ? new Date(c.fecha) : null}));
+  invs = d.invitados.map(v => ({...v, respondido: v.respondido ? new Date(v.respondido) : null}))
+                    .sort((a,b) => (a.nombre||"").localeCompare(b.nombre||"","es"));
+  tels = Object.fromEntries(d.invitados.map(v => [v.id, v.tel]));
+  pintar(); pintarInv();
+}
+function entrar(){ $("vLogin").hidden = true; $("vPanel").hidden = false; cargarDemo(); }
+// "En vivo": si confirman en la invitación (otra pestaña), el panel se actualiza solo
+addEventListener("storage", e => { if (e.key === DEMO_KEY && !$("vPanel").hidden) cargarDemo(); });
+addEventListener("focus", () => { if (!$("vPanel").hidden) cargarDemo(); });
+$("fLogin").addEventListener("submit", e => {
+  e.preventDefault(); $("err").textContent = "";
+  if ($("clave").value.trim().toLowerCase() !== "demo2027"){ $("err").textContent = "Contraseña incorrecta. En la demo es demo2027."; return; }
+  $("clave").value = ""; try{ sessionStorage.setItem("er-demo-panel","1"); }catch(e){}
+  entrar();
+});
+$("salir").addEventListener("click", () => { try{ sessionStorage.removeItem("er-demo-panel"); }catch(e){} $("vPanel").hidden = true; $("vLogin").hidden = false; });
+$("reiniciar").addEventListener("click", e => { const b = e.currentTarget;
+  if (!b.dataset.ok){ b.dataset.ok = "1"; b.textContent = "¿Seguro? Toca de nuevo"; setTimeout(() => { delete b.dataset.ok; b.textContent = "Reiniciar demo"; }, 3000); return; }
+  delete b.dataset.ok; b.textContent = "Reiniciar demo"; demoReset(); cargarDemo(); aviso("✓ Demo reiniciada"); });
+try{ if (sessionStorage.getItem("er-demo-panel")) entrar(); }catch(e){}
+</script>
+</body>
+</html>
