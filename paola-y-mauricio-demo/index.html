@@ -838,6 +838,12 @@ section.vino .rol-svg,section.vino .rol-svg path{color:var(--rosa)!important}
 .vest-dots i{width:7px;height:7px;border-radius:50%;background:rgba(104,112,82,.25);transition:background .3s,width .3s}
 .vest-dots i.on{background:var(--rosa);width:20px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){.vest-flecha.next{animation:none}}
+
+/* Ajuste para iPhone: sin desenfoque pesado ni sombras animadas (más fluido) */
+.it-item{filter:none!important;opacity:.18;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease!important}
+.it-item.foco{opacity:1;transform:none}
+.ilus-img.dibuja{animation:pinta2 2.2s ease .1s both!important}
+@keyframes pinta2{0%{filter:grayscale(1) brightness(1)}40%{filter:grayscale(1) brightness(1.15)}100%{filter:grayscale(0) brightness(1)}}
 </style>
 </head>
 <body class="locked">
@@ -934,7 +940,7 @@ section.vino .rol-svg,section.vino .rol-svg path{color:var(--rosa)!important}
       <span class="it-linea" aria-hidden="true"><i id="itFill"></i></span>
       <li class="it-item izq">
         <div class="it-info">
-          <img class="ilus-img it-ilus" src="img/templo-pm.webp" alt="Ilustración del Templo del Sagrado Corazón de Jesús" loading="lazy">
+          <img class="ilus-img it-ilus" src="img/templo-pm.webp" alt="Ilustración del Templo del Sagrado Corazón de Jesús" loading="eager" decoding="async">
           <p class="it-ttl">Ceremonia religiosa</p>
           <h3 class="it-lugar">Templo del Sagrado Corazón de Jesús</h3><p class="it-cd">Aguascalientes, Ags.</p><div class="it-btns"><a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/rwGiMQUe8mCpgvmG6">Cómo llegar</a><a class="btn btn-l" target="_blank" rel="noopener" href="https://waze.com/ul?q=Templo%20del%20Sagrado%20Coraz%C3%B3n%20de%20Jes%C3%BAs%20Aguascalientes&navigate=yes">Waze</a></div>
         </div>
@@ -943,7 +949,7 @@ section.vino .rol-svg,section.vino .rol-svg path{color:var(--rosa)!important}
       </li>
       <li class="it-item der">
         <div class="it-info">
-          <img class="ilus-img it-ilus" src="img/reserva.webp" alt="Ilustración de Gran Reserva Sabinos" loading="lazy">
+          <img class="ilus-img it-ilus" src="img/reserva.webp" alt="Ilustración de Gran Reserva Sabinos" loading="eager" decoding="async">
           <p class="it-ttl">Recepción</p>
           <h3 class="it-lugar">Gran Reserva Sabinos</h3><p class="it-cd">Aguascalientes, Ags.</p><div class="it-btns"><a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/ZdnavFnjjW2xXipbA">Cómo llegar</a><a class="btn btn-l" target="_blank" rel="noopener" href="https://waze.com/ul?q=Gran%20Reserva%20Sabinos%20Aguascalientes&navigate=yes">Waze</a></div>
         </div>
@@ -952,7 +958,7 @@ section.vino .rol-svg,section.vino .rol-svg path{color:var(--rosa)!important}
       </li>
       <li class="it-item izq">
         <div class="it-info">
-          <img class="ilus-img it-ilus it-obj" src="img/coctel.webp" alt="Ilustración de copa de cóctel" loading="lazy">
+          <img class="ilus-img it-ilus it-obj" src="img/coctel.webp" alt="Ilustración de copa de cóctel" loading="eager" decoding="async">
           <p class="it-ttl">Cóctel</p>
           
         </div>
@@ -961,7 +967,7 @@ section.vino .rol-svg,section.vino .rol-svg path{color:var(--rosa)!important}
       </li>
       <li class="it-item der">
         <div class="it-info">
-          <img class="ilus-img it-ilus it-obj" src="img/comida.webp" alt="Plato con menú y cubiertos" loading="lazy">
+          <img class="ilus-img it-ilus it-obj" src="img/comida.webp" alt="Plato con menú y cubiertos" loading="eager" decoding="async">
           <p class="it-ttl">Comida</p>
           
         </div>
